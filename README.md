@@ -8,3 +8,16 @@ No warranties are expressed or implied.
 See LICENSE for authorized legal usage of the code in this repository.
 
 Pull requests for new functions, modules, etc. are happily accepted.
+
+
+To use the features of this library in your KCL project:
+
+```git submodule add https://github.com/yeroca/kcl-fdm.git```
+
+Then in your code:
+
+```import <needed functions> from "kcl-fdm/main.kcl"```
+
+for example:
+
+```import teardropRegion from "kcl-fdm/main.kcl"```
