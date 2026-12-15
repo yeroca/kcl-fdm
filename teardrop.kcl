@@ -7,16 +7,18 @@ export fn teardropRegion(plane, center, diam, orientation, tipAngle? = 90deg) {
     line2 = line(start = [var 0mm, var 3.92mm], end = [var 1.93mm, var 2.3mm])
     coincident([line2.start, line1.start])
     angleDimension(lines = [line1, line2], sector = 1, labelPosition = [0.18mm, 1.93mm]) == tipAngle
-    arc1 = arc(start = [var -1.93mm, var 2.3mm], end = [var 1.93mm, var 2.3mm], center = center)
+    arc1 = arc(start = [var -1.93mm, var 2.3mm], end = [var 1.93mm, var 2.3mm], center = [0,0])
     coincident([arc1.center, ORIGIN])
+    coincident([line1.start, line2.start])
     coincident([line1.end, arc1.start])
     coincident([line2.end, arc1.end])
-    radius(arc1, labelPosition = [rad / 2, 0mm]) == rad
+    radius(arc1) == rad
     tangent([line2, arc1])
     tangent([line1, arc1])
   }
-  orientedSketch = rotate(axis = Z, sketch001, angle = orientation - 90deg)
-  teardropRegion = region(point = center, sketch = orientedSketch)
+  orientedSketch = rotate(axis = Z, sketch001, angle = orientation - 90deg, global = true)
+  translatedSketch = translate(orientedSketch, x = center[0], y = center[1], global = true)
+  teardropRegion = region(point = center, sketch = translatedSketch)
   hide(orientedSketch)
   return teardropRegion
 }
